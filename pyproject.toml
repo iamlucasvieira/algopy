@@ -1,6 +1,6 @@
 [project]
 name = "algopy"
-version = "0.0.1"
+version = "0.1.0"
 description = "Python algorithms and data structures."
 authors = [{ name = "Lucas Vieira dos Santos", email = "lucas6eng@gmail.com" }]
 readme = "README.md"

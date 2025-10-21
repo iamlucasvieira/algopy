@@ -20,6 +20,16 @@ class TestSinglyLinkedNode:
         assert str_node.value == "hello"
         assert float_node.value == 3.14
 
+    def test_from_list(self):
+        values = [1, 2, 3, 4]
+        head = SinglyLinkedNode.from_list(values)
+        current = head
+        for value in values:
+            assert current is not None
+            assert current.value == value
+            current = current.next
+        assert current is None
+
 
 class TestDoublyLinkedNode:
     def test_node_creation(self):
@@ -43,3 +53,16 @@ class TestDoublyLinkedNode:
         float_node = DoublyLinkedNode(3.14)
         assert str_node.value == "hello"
         assert float_node.value == 3.14
+
+    def test_from_list(self):
+        values = [1, 2, 3, 4]
+        head = DoublyLinkedNode.from_list(values)
+        current = head
+        prev_node = None
+        for value in values:
+            assert current is not None
+            assert current.value == value
+            assert current.prev == prev_node
+            prev_node = current
+            current = current.next
+        assert current is None
