@@ -1,13 +1,13 @@
 """Linked list implementations."""
 
 from dataclasses import dataclass
-from typing import Generic, TypeVar
+from typing import TypeVar
 
 T = TypeVar("T")
 
 
 @dataclass
-class SinglyLinkedNode(Generic[T]):
+class SinglyLinkedNode[T]:
     """A node in a linked list."""
 
     value: T
@@ -28,7 +28,7 @@ class SinglyLinkedNode(Generic[T]):
 
 
 @dataclass
-class DoublyLinkedNode(Generic[T]):
+class DoublyLinkedNode[T]:
     """A node in a doubly linked list."""
 
     value: T
