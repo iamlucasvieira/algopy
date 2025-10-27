@@ -44,3 +44,24 @@ def selection_sort[T: Comparable](arr: list[T]) -> list[T]:
                 idx_of_min = j
         arr[i], arr[idx_of_min] = arr[idx_of_min], arr[i]
     return arr
+
+
+def bubble_sort[T: Comparable](arr: list[T]) -> list[T]:
+    """Sorts an array using the bubble sort algorithm.
+
+    Args:
+        arr: An iterable of integers to be sorted.
+
+    Returns:
+        A new list containing the sorted integers.
+    """
+    n = len(arr)
+    for i in reversed(range(n)):
+        has_swapped = False
+        for j in range(i):
+            if arr[j] > arr[j + 1]:
+                has_swapped = True
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+        if not has_swapped:
+            return arr
+    return arr
