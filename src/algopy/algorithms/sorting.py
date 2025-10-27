@@ -25,3 +25,22 @@ def insertion_sort[T: Comparable](arr: list[T]) -> list[T]:
             )
             current_index -= 1
     return arr
+
+
+def selection_sort[T: Comparable](arr: list[T]) -> list[T]:
+    """Sorts an array using the selection sort algorithm.
+
+    Args:
+        arr: An iterable of integers to be sorted.
+
+    Returns:
+        A new list containing the sorted integers.
+    """
+    n = len(arr)
+    for i in range(n):
+        idx_of_min = i
+        for j in range(i, n):
+            if arr[j] < arr[idx_of_min]:
+                idx_of_min = j
+        arr[i], arr[idx_of_min] = arr[idx_of_min], arr[i]
+    return arr

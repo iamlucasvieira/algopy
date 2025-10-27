@@ -2,7 +2,7 @@
 
 import pytest
 
-from algopy.algorithms.sorting import insertion_sort
+from algopy.algorithms.sorting import insertion_sort, selection_sort
 from algopy.helpers.types import Comparable
 
 TEST_CASES = [
@@ -26,4 +26,11 @@ TEST_CASES = [
 def test_insertion_sort(input_arr: list[Comparable], expected: list[Comparable]) -> None:
     """Tests the insertion_sort function."""
     result = insertion_sort(input_arr.copy())
+    assert result == expected
+
+
+@pytest.mark.parametrize("input_arr, expected", TEST_CASES)
+def test_selection_sort(input_arr: list[Comparable], expected: list[Comparable]) -> None:
+    """Tests the selection_sort function."""
+    result = selection_sort(input_arr.copy())
     assert result == expected
