@@ -65,3 +65,49 @@ def bubble_sort[T: Comparable](arr: list[T]) -> list[T]:
         if not has_swapped:
             return arr
     return arr
+
+
+def merge_sort[T: Comparable](arr: list[T]) -> list[T]:
+    """Sorts an array using the merge sort algorithm.
+
+    Args:
+        arr: An iterable of integers to be sorted.
+
+    Returns:
+        A new list containing the sorted integers.
+    """
+    if len(arr) <= 1:
+        return arr
+
+    mid = len(arr) // 2
+    left_half = merge_sort(arr[:mid])
+    right_half = merge_sort(arr[mid:])
+
+    return _merge(left_half, right_half)
+
+
+def _merge[T: Comparable](left: list[T], right: list[T]) -> list[T]:
+    """Merges two sorted lists into a single sorted list.
+
+    Args:
+        left: The left sorted list.
+        right: The right sorted list.
+
+    Returns:
+        A new list containing the merged and sorted elements.
+    """
+    merged = []
+    left_index, right_index = 0, 0
+
+    while left_index < len(left) and right_index < len(right):
+        if left[left_index] <= right[right_index]:
+            merged.append(left[left_index])
+            left_index += 1
+        else:
+            merged.append(right[right_index])
+            right_index += 1
+
+    merged.extend(left[left_index:])
+    merged.extend(right[right_index:])
+
+    return merged
