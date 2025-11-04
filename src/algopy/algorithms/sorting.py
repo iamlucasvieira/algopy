@@ -111,3 +111,31 @@ def _merge[T: Comparable](left: list[T], right: list[T]) -> list[T]:
     merged.extend(right[right_index:])
 
     return merged
+
+
+def quick_sort[T: Comparable](arr: list[T]) -> list[T]:
+    """Sorts an array using the quick sort algorithm.
+
+    Args:
+        arr: An iterable of integers to be sorted.
+
+    Returns:
+        A new list containing the sorted integers.
+    """
+    if len(arr) <= 1:
+        return arr
+
+    pivot = arr[len(arr) // 2]
+    left = []
+    middle = []
+    right = []
+
+    for item in arr:
+        if item < pivot:
+            left.append(item)
+        elif item == pivot:
+            middle.append(item)
+        else:
+            right.append(item)
+
+    return quick_sort(left) + middle + quick_sort(right)

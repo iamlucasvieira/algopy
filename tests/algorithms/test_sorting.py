@@ -2,7 +2,7 @@
 
 import pytest
 
-from algopy.algorithms.sorting import bubble_sort, insertion_sort, merge_sort, selection_sort
+from algopy.algorithms.sorting import bubble_sort, insertion_sort, merge_sort, quick_sort, selection_sort
 from algopy.helpers.types import Comparable
 
 TEST_CASES = [
@@ -47,4 +47,11 @@ def test_bubble_sort(input_arr: list[Comparable], expected: list[Comparable]) ->
 def test_merge_sort(input_arr: list[Comparable], expected: list[Comparable]) -> None:
     """Tests the merge_sort function."""
     result = merge_sort(input_arr.copy())
+    assert result == expected
+
+
+@pytest.mark.parametrize("input_arr, expected", TEST_CASES)
+def test_quick_sort(input_arr: list[Comparable], expected: list[Comparable]) -> None:
+    """Tests the quick_sort function."""
+    result = quick_sort(input_arr.copy())
     assert result == expected
